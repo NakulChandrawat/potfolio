@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Nik Chandrawat — Frontend Developer & BTech CSE(AI) student portfolio." />
+  <title>Nik Chandrawat — Portfolio</title>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<script>
+
+const canvas = document.getElementById("starsCanvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for(let i=0;i<200;i++){
+    stars.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        radius: Math.random()*1.5,
+        alpha: Math.random(),
+        speed: Math.random()*0.02
+    });
+}
+
+function drawStars(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    for(let i=0;i<stars.length;i++){
+
+        let s = stars[i];
+
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.radius,0,Math.PI*2);
+        ctx.fillStyle = "rgba(255,255,255,"+s.alpha+")";
+        ctx.fill();
+
+        s.alpha += s.speed;
+
+        if(s.alpha >=1 || s.alpha <=0){
+            s.speed = -s.speed;
+        }
+
+    }
+
+    requestAnimationFrame(drawStars);
+}
+
+drawStars();
+
+</script>
+<body>
+  <!-- Loader -->
+  <div id="loader" aria-hidden="true">
+    <div class="spinner" aria-hidden="true"></div>
+  </div>
+
+  <!-- Scroll progress -->
+  <div class="progress" aria-hidden="true">
+    <div class="progress__bar" id="progressBar"></div>
+  </div>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="header" id="top">
+    <div class="wrap header__inner">
+      <a class="logo" href="#home" aria-label="Go to top">
+        <span class="logo__mark" aria-hidden="true">⬣</span>
+        <span class="logo__text">Nik Chandrawat</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <button class="nav__btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
+          <span class="sr-only">Open menu</span>
+          <span class="burger" aria-hidden="true"></span>
+        </button>
+
+        <ul class="nav__menu" id="menu">
+          <li><a class="nav__link" href="#home">Home</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="#projects">Projects</a></li>
+          <li><a class="nav__link" href="#skills">Skills</a></li>
+          <li><a class="nav__link" href="#certs">Certifications</a></li>
+          <li><a class="nav__link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <!-- Theme: cycles + dropdown -->
+        <button class="icon" id="themeBtn" type="button" aria-label="Change theme" title="Change theme (T)">
+          <span class="themeGlyph" aria-hidden="true"></span>
+        </button>
+
+        <div class="themeSelect" aria-label="Theme selector">
+          <label class="sr-only" for="themeSelect">Theme</label>
+          <select id="themeSelect" class="select">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+            <option value="neon">Neon</option>
+            <option value="sunset">Sunset</option>
+            <option value="emerald">Emerald</option>
+          </select>
+        </div>
+
+        <a class="btn btn--soft" href="#contact">Hire me</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="section hero" id="home">
+      <div class="wrap hero__grid">
+        <div class="hero__left reveal">
+          <p class="kicker">Frontend Developer • BTech CSE(AI) Student</p>
+
+          <h1 class="h1">
+            Hi, I’m <span class="grad">Nik</span> — I build clean, fast UI
+            and I’m learning AI step by step.
+          </h1>
+
+          <p class="typing" aria-label="Roles">
+            <span id="typingText"></span>
+          </p>
+
+          <p class="lead">
+            1st year (2nd sem) student at <b>Mandsaur University</b>.
+            I enjoy problem solving, building web projects, and exploring AI concepts with Python.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#projects">View projects</a>
+            <a class="btn btn--ghost" href="#certs">Certifications</a>
+          </div>
+
+          <div class="hero__mini">
+            <button class="pill" id="copyEmail" type="button" data-email="nakulchandrawat@gmail.com">Copy email</button>
+            <a class="pill" href="https://github.com/NakulChandrawat" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="pill" href="https://www.linkedin.com/in/nakul-singh-chandrawat-89a11337b" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+
+        <!-- Bento -->
+        <div class="hero__right">
+          <div class="bento reveal">
+            <article class="card card--big">
+              <h2 class="card__title">Currently</h2>
+              <p class="card__text">
+                Building student-friendly web apps, improving UI polish, and learning AI fundamentals.
+              </p>
+              <div class="chips">
+                <span class="chip">Problem Solving</span>
+                <span class="chip">Frontend UI</span>
+                <span class="chip">Python + AI</span>
+              </div>
+            </article>
+
+            <article class="card">
+              <h2 class="card__title">Location</h2>
+              <p class="card__text">Mandsaur, MP, India</p>
+            </article>
+
+            <article class="card">
+              <h2 class="card__title">Goal</h2>
+              <p class="card__text">Internship → Job</p>
+            </article>
+
+            <article class="card card--stat">
+              <div class="stat">
+                <div class="stat__num" data-count="12">0</div>
+                <div class="stat__label">Certificates</div>
+              </div>
+              <div class="stat">
+                <div class="stat__num" data-count="2026">0</div>
+                <div class="stat__label">Growth mindset</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="heroGlow" aria-hidden="true"></div>
+      <div class="gridBg" aria-hidden="true"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <header class="sectionHead reveal">
+          <h2 class="h2">About</h2>
+          <p class="muted">A quick intro — honest, student-focused, and goal-driven.</p>
+        </header>
+
+        <div class="aboutGrid reveal">
+          <article class="card">
+            <h3 class="h3">Who I am</h3>
+            <p class="muted">
+              I’m Nik Chandrawat, a BTech CSE(AI) student at Mandsaur University (1st year, 2nd semester).
+              I’m learning Python and AI fundamentals, and I also enjoy building web interfaces using HTML, CSS and JavaScript.
+              My strength is problem solving and learning new tech with consistency.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 class="h3">Now learning</h3>
+            <div class="pillRow">
+              <span class="pill2">Java</span>
+              <span class="pill2">DSA</span>
+              <span class="pill2">Frontend Projects</span>
+              <span class="pill2">AI Basics (Python)</span>
+            </div>
+            <div class="hr"></div>
+            <p class="muted small">
+              My next goal: build 3 strong projects + improve my resume for internship applications.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <header class="sectionHead reveal">
+          <h2 class="h2">Projects</h2>
+          <p class="muted">Student projects I’m building — clean UI, useful features, and real learning.</p>
+        </header>
+
+        <div class="workTools reveal" role="region" aria-label="Project tools">
+          <div class="search">
+            <label class="sr-only" for="q">Search projects</label>
+            <input id="q" class="input" type="search" placeholder="Search projects (ai, dashboard, portal, api)..." />
+          </div>
+
+          <div class="filterRow" role="tablist" aria-label="Project filters">
+            <button class="filter is-on" type="button" data-tag="all" role="tab" aria-selected="true">All</button>
+            <button class="filter" type="button" data-tag="web" role="tab" aria-selected="false">Web</button>
+            <button class="filter" type="button" data-tag="ai" role="tab" aria-selected="false">AI</button>
+            <button class="filter" type="button" data-tag="api" role="tab" aria-selected="false">API</button>
+          </div>
+
+          <div class="count" aria-live="polite">
+            Showing <span id="countShown">0</span>/<span id="countTotal">0</span>
+          </div>
+        </div>
+
+        <div class="emptyState card reveal" id="emptyState" hidden>
+          <h3 class="h3">No projects found</h3>
+          <p class="muted">Try clearing the search or switching the filter.</p>
+          <button class="btn btn--soft" id="clearFilters" type="button">Clear</button>
+        </div>
+
+        <div class="cards reveal" id="projectGrid">
+          <!-- Project 1 -->
+          <article class="pCard"
+            tabindex="0"
+            data-tags="web"
+            data-title="College Event & Hackathon Portal UI"
+            data-desc="A responsive portal UI for events/hackathons with filters, registration flow, and admin-ready layout."
+            data-stack="HTML,CSS,JavaScript"
+            data-live="#"
+            data-code="#"
+            data-status="Building">
+            <div class="pCard__top">
+              <h3 class="pCard__title">College Event & Hackathon Portal UI</h3>
+              <div class="pBadges">
+                <span class="badge">Web</span>
+                <span class="badge">Building</span>
+              </div>
+            </div>
+            <p class="pCard__text">Clean UI • Filters • Forms • Mobile-first</p>
+            <div class="tags">
+              <span class="tag">UI</span><span class="tag">Responsive</span><span class="tag">JS</span>
+            </div>
+            <button class="pCard__btn" type="button">Open →</button>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="pCard"
+            tabindex="0"
+            data-tags="ai"
+            data-title="Spam Email Classifier"
+            data-desc="A beginner AI project using Python ML basics to classify emails as spam/ham, with a simple UI demo page."
+            data-stack="Python,ML,Basics"
+            data-live="#"
+            data-code="#"
+            data-status="Prototype">
+            <div class="pCard__top">
+              <h3 class="pCard__title">Spam Email Classifier</h3>
+              <div class="pBadges">
+                <span class="badge">AI</span>
+                <span class="badge">Prototype</span>
+              </div>
+            </div>
+            <p class="pCard__text">Python ML • Clean inputs • Clear results</p>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">AI</span><span class="tag">ML</span>
+            </div>
+            <button class="pCard__btn" type="button">Open →</button>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="pCard"
+            tabindex="0"
+            data-tags="web api"
+            data-title="Weather + Air Quality Dashboard"
+            data-desc="A dashboard that shows weather and AQI with caching, theme support, and fast UI updates."
+            data-stack="HTML,CSS,JavaScript,API"
+            data-live="#"
+            data-code="#"
+            data-status="Planned">
+            <div class="pCard__top">
+              <h3 class="pCard__title">Weather + Air Quality Dashboard</h3>
+              <div class="pBadges">
+                <span class="badge">API</span>
+                <span class="badge">Planned</span>
+              </div>
+            </div>
+            <p class="pCard__text">API • Caching • Smooth UX</p>
+            <div class="tags">
+              <span class="tag">API</span><span class="tag">Dashboard</span><span class="tag">JS</span>
+            </div>
+            <button class="pCard__btn" type="button">Open →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="wrap">
+        <header class="sectionHead reveal">
+          <h2 class="h2">Skills</h2>
+          <p class="muted">What I know + what I’m building next.</p>
+        </header>
+
+        <div class="stackGrid reveal">
+          <div class="stackCard card">
+            <h3 class="h3">Frontend</h3>
+            <div class="pillRow">
+              <span class="pill2">HTML</span>
+              <span class="pill2">CSS</span>
+              <span class="pill2">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="stackCard card">
+            <h3 class="h3">Programming</h3>
+            <div class="pillRow">
+              <span class="pill2">Python</span>
+              <span class="pill2">C</span>
+              <span class="pill2">C++</span>
+              <span class="pill2">SQL (Basics)</span>
+            </div>
+          </div>
+
+          <div class="stackCard card">
+            <h3 class="h3">Tools</h3>
+            <div class="pillRow">
+              <span class="pill2">Git</span>
+              <span class="pill2">VS Code</span>
+            </div>
+            <div class="hr"></div>
+            <p class="muted small">Next: Java + DSA</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section" id="certs">
+      <div class="wrap">
+        <header class="sectionHead reveal">
+          <h2 class="h2">Certifications</h2>
+          <p class="muted">Top highlights (2025–2026). Full list available.</p>
+        </header>
+
+        <div class="certGrid reveal">
+          <article class="card cert">
+            <h3 class="h3">Infosys — Artificial Intelligence Primer</h3>
+            <p class="muted small">2025–2026</p>
+          </article>
+
+          <article class="card cert">
+            <h3 class="h3">Infosys — Introduction to Data Science</h3>
+            <p class="muted small">2025–2026</p>
+          </article>
+
+          <article class="card cert">
+            <h3 class="h3">Infosys — Introduction to NLP</h3>
+            <p class="muted small">2025–2026</p>
+          </article>
+
+          <article class="card cert">
+            <h3 class="h3">Infosys — Introduction to Deep Learning</h3>
+            <p class="muted small">2025–2026</p>
+          </article>
+
+          <article class="card cert">
+            <h3 class="h3">Infosys — Principles of Generative AI</h3>
+            <p class="muted small">2025–2026</p>
+          </article>
+
+          <article class="card cert">
+            <h3 class="h3">Unstop — Innovates NSUT’26 (Participation)</h3>
+            <p class="muted small">2026</p>
+          </article>
+        </div>
+
+        <div class="reveal certActions">
+          <button class="btn btn--soft" id="viewAllCerts" type="button">View all certificates</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <header class="sectionHead reveal">
+          <h2 class="h2">Contact</h2>
+          <p class="muted">Send a message — it will copy to clipboard for quick sharing.</p>
+        </header>
+
+        <div class="contactGrid reveal">
+          <form class="card form" id="form" novalidate>
+            <div class="row">
+              <label class="label" for="name">Name</label>
+              <input class="input" id="name" name="name" autocomplete="name" required />
+              <p class="err" id="eName" aria-live="polite"></p>
+            </div>
+
+            <div class="row">
+              <label class="label" for="email">Email</label>
+              <input class="input" id="email" name="email" type="email" autocomplete="email" required />
+              <p class="err" id="eEmail" aria-live="polite"></p>
+            </div>
+
+            <div class="row">
+              <label class="label" for="msg">Message</label>
+              <textarea class="input textarea" id="msg" name="msg" rows="5" required></textarea>
+              <p class="err" id="eMsg" aria-live="polite"></p>
+            </div>
+
+            <button class="btn btn--primary" type="submit">Copy message</button>
+
+            <p class="small muted">
+              Prefer email? <a class="link" href="mailto:nakulchandrawat@gmail.com">nakulchandrawat@gmail.com</a>
+            </p>
+          </form>
+
+          <aside class="card side">
+            <h3 class="h3">Quick links</h3>
+            <div class="side__links">
+              <a class="btn btn--soft" href="https://github.com/NakulChandrawat" target="_blank" rel="noreferrer">GitHub</a>
+              <a class="btn btn--soft" href="https://www.linkedin.com/in/nakul-singh-chandrawat-89a11337b" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a class="btn btn--ghost" href="https://wa.me/919243283377" target="_blank" rel="noreferrer">WhatsApp</a>
+              <a class="btn btn--ghost" href="#top">Back to top</a>
+            </div>
+
+            <div class="hr"></div>
+
+            <h3 class="h3">Theme shortcut</h3>
+            <p class="muted small">Press <kbd>T</kbd> to change theme.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Modal -->
+    <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project details">
+      <div class="modal__overlay" data-close></div>
+      <div class="modal__panel" role="document">
+        <button class="modal__close" type="button" data-close aria-label="Close">✕</button>
+
+        <div class="modalHead">
+          <h3 class="h3" id="mTitle">Project</h3>
+          <span class="badge" id="mStatus">Status</span>
+        </div>
+
+        <p class="muted" id="mDesc"></p>
+        <div class="pillRow" id="mStack"></div>
+
+        <div class="modal__actions">
+          <a class="btn btn--primary" id="mLive" href="#" target="_blank" rel="noreferrer">Live</a>
+          <a class="btn btn--ghost" id="mCode" href="#" target="_blank" rel="noreferrer">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certs Modal -->
+    <div class="modal" id="certModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="All certificates">
+      <div class="modal__overlay" data-close></div>
+      <div class="modal__panel" role="document">
+        <button class="modal__close" type="button" data-close aria-label="Close">✕</button>
+        <h3 class="h3">All certificates (2025–2026)</h3>
+        <p class="muted small">You can edit this list anytime.</p>
+
+        <ul class="certList">
+          <li>Infosys — Artificial Intelligence Primer</li>
+          <li>Infosys — Introduction to Data Science</li>
+          <li>Infosys — Introduction to Natural Language Processing</li>
+          <li>Infosys — Introduction to Artificial Intelligence</li>
+          <li>Infosys — Introduction to Deep Learning</li>
+          <li>Infosys — Computer Vision 101</li>
+          <li>Infosys — Introduction to Robotic Process Automation</li>
+          <li>Infosys — Principles of Generative AI</li>
+          <li>Infosys — Introduction to OpenAI GPT Models</li>
+          <li>Infosys — GPT-3 for Developers</li>
+          <li>Infosys — Generative Models for Developers</li>
+          <li>Unstop — Innovates NSUT’26 Participation Certificate</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Back to top -->
+    <button class="toTop" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© <span id="year"></span> Nik Chandrawat • Built with HTML/CSS/JS</p>
+    </div>
+  </footer>
+
+  <div id="cursorGlow" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
